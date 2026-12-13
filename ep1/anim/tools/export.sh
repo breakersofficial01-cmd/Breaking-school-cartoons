@@ -30,7 +30,8 @@ for (const s of tl.shots) console.log(String(s.id).padStart(2,'0'), s.start, (s.
 done
 
 echo "== 8. last_frame.png (hand-off frame)"
-LAST=$(node -e "const tl=require('./src/generated/timeline.json'); console.log(Math.round(tl.total*tl.fps)-1)")
+# hand-off frame = last frame of shot 9 (the end screen, shot 10, comes after it)
+LAST=$(node -e "const tl=require('./src/generated/timeline.json'); const s=tl.shots.find(x=>x.id===9); console.log(Math.round(s.end*tl.fps)-1)")
 npx remotion still src/index.ts Clean1x1 "$OUT/last_frame.png" --frame="$LAST" --gl=swangle --log=error
 
 echo "== sizes (must stay under 90 MB each)"

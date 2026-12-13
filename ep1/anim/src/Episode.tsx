@@ -8,6 +8,7 @@ import {Caption, PictureArea, Watermark} from './ui/Frame';
 import {Shot3} from './shots/Shot3';
 import {Shot1, Shot2, Shot4, Shot5, Shot6, Shot7} from './shots/ShotsField';
 import {PhoneShots} from './shots/ShotPhone';
+import {EndScreen} from './shots/EndScreen';
 
 // Fallback card if a shot id has no component (should not happen).
 const Pending: React.FC<{n: number}> = ({n}) => (
@@ -16,7 +17,7 @@ const Pending: React.FC<{n: number}> = ({n}) => (
   </div>
 );
 
-const SHOTS: Record<number, React.FC<{t: number}>> = {1: Shot1, 2: Shot2, 3: Shot3, 4: Shot4, 5: Shot5, 6: Shot6, 7: Shot7, 8: PhoneShots, 9: PhoneShots};
+const SHOTS: Record<number, React.FC<{t: number}>> = {1: Shot1, 2: Shot2, 3: Shot3, 4: Shot4, 5: Shot5, 6: Shot6, 7: Shot7, 8: PhoneShots, 9: PhoneShots, 10: EndScreen};
 
 export const captionAt = (t: number) => TL.captions.find((c) => t >= c.start && t < c.end)?.text ?? '';
 

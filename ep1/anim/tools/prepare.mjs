@@ -133,6 +133,7 @@ shot(2, 2.0);
 shot(7, 2.0);
 shot(8, 6.6);
 shot(9, 1.0);
+shot(10, 4.0); // end screen (owner request 2026-12-13), after the hand-off frame
 const total = r(t);
 
 // "ফাটাইব" moment in line 5 (camera shake + sting): estimated from text position.
@@ -157,6 +158,8 @@ const cues = {
   typed: TYPE,
   keys: [...TYPE].map((_, i) => r(s8 + phone.typeStart + i * phone.keyDt)),
   taps: [phone.open, phone.searchTap, phone.channelTap, phone.videoTap].map((v) => r(s8 + v)),
+  handoffEnd: S(9).end, // music fades out by here
+  endscreen: S(10).start,
 };
 
 // ---- caption chunks (max ~2 lines each) ----

@@ -69,6 +69,12 @@ add('crunch', C.bite);
 add('ding', C.ding);
 add('rustle', C.rustle);
 for (const t of C.taps ?? []) add('tap', t);
+if (C.endscreen != null) { // end screen: whoosh in, a pop per line, ding on "কমেন্টে"
+  add('whoosh', C.endscreen - 0.1, 0.8);
+  add('pop', C.endscreen + 0.2);
+  add('pop', C.endscreen + 0.5);
+  add('ding', C.endscreen + 0.8, 0.8);
+}
 for (const t of C.keys ?? []) add('key', t);
 
 // ---------- voices
@@ -119,7 +125,13 @@ const gainAt = (t) => {
   for (const [a, b] of spans) {
     k = Math.max(k, t < a - 0.15 ? 0 : t < a ? (t - (a - 0.15)) / 0.15 : t <= b ? 1 : t < b + 0.35 ? 1 - (t - b) / 0.35 : 0);
   }
-  const fade = Math.min(1, Math.max(0, (TL.total - t) / 2));
+  // fade out over the 2 s before the hand-off frame ends (end of shot 9) ...
+  const hand = C.handoffEnd ?? TL.total;
+  if (C.endscreen != null && t >= C.endscreen) {
+    // ... then the end screen gets the music back (quick fade in, 0.8 s fade out at the very end)
+    return 0.75 * Math.min(1, (t - C.endscreen) / 0.3) * Math.min(1, Math.max(0, (TL.total - t) / 0.8));
+  }
+  const fade = Math.min(1, Math.max(0, (hand - t) / 2));
   return (base - k * Math.max(0, base - DUCK)) * fade;
 };
 for (let i = 0; i < N; i++) music[i] *= gainAt(i / SR) * 0.6;
